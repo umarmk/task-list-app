@@ -1,0 +1,97 @@
+:root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.4;
+  color: #1d1d1d;
+  background: linear-gradient(160deg, #f7fafc, #e8eef5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.card {
+  width: min(680px, 100%);
+  background: #fff;
+  border: 1px solid #d6dee7;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.hint {
+  color: #5d6d7e;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+input[type='text'],
+input:not([type]) {
+  flex: 1;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #bcc8d6;
+  border-radius: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  background: #1f6feb;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e4ebf2;
+  border-radius: 8px;
+  padding: 0.6rem 0.7rem;
+}
+
+.checkbox {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.danger {
+  background: #d64545;
+}
+
+.error {
+  color: #b91c1c;
+}
