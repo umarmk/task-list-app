@@ -3,8 +3,11 @@ import { createTask, deleteTask, getTasks, patchTask } from './api';
 
 // Main UI for viewing and managing tasks.
 export default function App() {
+  // tasks: list rendered on screen
   const [tasks, setTasks] = useState([]);
+  // newTitle: value currently typed in the input
   const [newTitle, setNewTitle] = useState('');
+  // loading/error: simple request state for user feedback
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -17,6 +20,7 @@ export default function App() {
     try {
       setLoading(true);
       setError('');
+      // Calls backend GET /tasks through api.js helper.
       const data = await getTasks();
       setTasks(data);
     } catch (err) {
@@ -27,14 +31,17 @@ export default function App() {
   }
 
   async function handleCreateTask(event) {
+    // Prevent page refresh caused by form submit.
     event.preventDefault();
     if (!newTitle.trim()) return;
 
     try {
       setLoading(true);
       setError('');
+      // Calls backend POST /tasks with { title }.
       await createTask(newTitle.trim());
       setNewTitle('');
+      // Reload to display server state after mutation.
       await loadTasks();
     } catch (err) {
       setError(err.message);
@@ -47,6 +54,7 @@ export default function App() {
     try {
       setLoading(true);
       setError('');
+      // Calls backend PATCH /tasks/:id to flip completed.
       await patchTask(task.id, { completed: !task.completed });
       await loadTasks();
     } catch (err) {
@@ -60,6 +68,7 @@ export default function App() {
     try {
       setLoading(true);
       setError('');
+      // Calls backend DELETE /tasks/:id.
       await deleteTask(taskId);
       await loadTasks();
     } catch (err) {
@@ -73,8 +82,10 @@ export default function App() {
     <main className="page">
       <section className="card">
         <h1>Task List</h1>
+        {/* Network logs for each request/response appear in browser console. */}
         <p className="hint">Open browser console to see frontend request logs.</p>
 
+        {/* Create-task form */}
         <form onSubmit={handleCreateTask} className="row">
           <input
             value={newTitle}
@@ -89,6 +100,7 @@ export default function App() {
         {error && <p className="error">{error}</p>}
         {loading && <p className="hint">Loading...</p>}
 
+        {/* Current tasks from backend */}
         <ul className="list">
           {tasks.map((task) => (
             <li key={task.id} className="item">

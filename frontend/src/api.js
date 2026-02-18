@@ -1,11 +1,13 @@
 const API_BASE_URL = 'http://localhost:3000';
 
-// Shared fetch helper with detailed logs to track end-to-end request flow.
+// Shared fetch helper used by all API calls.
+// This centralizes URL building, headers, error handling, and logging.
 async function apiRequest(path, options = {}) {
   const url = `${API_BASE_URL}${path}`;
   const method = options.method ?? 'GET';
   const startedAt = Date.now();
 
+  // Log request before sending it to backend.
   console.log('[Frontend -> Backend] Sending request', {
     method,
     url,
@@ -20,9 +22,11 @@ async function apiRequest(path, options = {}) {
     },
   });
 
+  // Parse JSON response body from backend.
   const data = await response.json();
   const durationMs = Date.now() - startedAt;
 
+  // Log response after backend replies.
   console.log('[Backend -> Frontend] Received response', {
     method,
     url,
@@ -38,10 +42,12 @@ async function apiRequest(path, options = {}) {
   return data;
 }
 
+// GET /tasks
 export function getTasks() {
   return apiRequest('/tasks');
 }
 
+// POST /tasks
 export function createTask(title) {
   return apiRequest('/tasks', {
     method: 'POST',
@@ -49,6 +55,7 @@ export function createTask(title) {
   });
 }
 
+// PUT /tasks/:id
 export function updateTask(id, title, completed) {
   return apiRequest(`/tasks/${id}`, {
     method: 'PUT',
@@ -56,6 +63,7 @@ export function updateTask(id, title, completed) {
   });
 }
 
+// PATCH /tasks/:id
 export function patchTask(id, updates) {
   return apiRequest(`/tasks/${id}`, {
     method: 'PATCH',
@@ -63,6 +71,7 @@ export function patchTask(id, updates) {
   });
 }
 
+// DELETE /tasks/:id
 export function deleteTask(id) {
   return apiRequest(`/tasks/${id}`, {
     method: 'DELETE',
